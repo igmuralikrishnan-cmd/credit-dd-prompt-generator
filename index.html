@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Credit Due Diligence Prompt Generator | Pre-Login Intelligence</title>
+<meta name="description" content="31 AI-ready prompts that turn a visiting card into a full pre-login credit investigation. Works across ChatGPT, Claude, Gemini, Perplexity.">
+<meta name="keywords" content="MSME credit, due diligence, credit underwriting, AI prompts, visiting card, pre-login, NCLT, MCA, GST, credit officer">
+<meta name="author" content="Murali Krishnan I.G.">
+<meta property="og:title" content="Credit Due Diligence Prompt Generator">
+<meta property="og:description" content="31 AI-ready prompts. One visiting card. Zero documents. Pre-login credit intelligence for every credit officer.">
+<meta property="og:type" content="website">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:#0a0f1e;color:#e2e8f0;font-family:system-ui,-apple-system,sans-serif;min-height:100vh;}
+  
+  .header{background:linear-gradient(180deg,#111827,#0a0f1e);border-bottom:1px solid #1e293b;padding:28px 16px;text-align:center;position:relative;}
+  .rainbow{height:3px;background:linear-gradient(90deg,#3b82f6,#8b5cf6,#ef4444,#f59e0b,#10b981);position:absolute;top:0;left:0;right:0;}
+  .header .sub{font-size:10px;font-weight:700;letter-spacing:3px;color:#64748b;margin-bottom:8px;}
+  .header h1{font-size:22px;font-weight:700;color:#f1f5f9;}
+  .header h2{font-size:22px;font-weight:700;color:#3b82f6;margin-bottom:8px;}
+  .header p{font-size:13px;color:#64748b;}
+  .header .llm-note{font-size:11px;color:#94a3b8;margin-top:10px;line-height:1.5;}
+  .header .llm-note span{color:#3b82f6;}
+
+  .container{max-width:600px;margin:0 auto;padding:0 16px;}
+
+  .const-row{display:flex;gap:6px;padding:16px 0 0;flex-wrap:wrap;}
+  .const-btn{flex:1 1 auto;padding:10px 8px;border-radius:10px;cursor:pointer;border:1px solid #1e293b;background:#111827;color:#94a3b8;font-size:12px;font-weight:600;text-align:center;font-family:inherit;transition:all 0.2s;}
+  .const-btn.active{border:2px solid #3b82f6;background:#1e3a5f;color:#60a5fa;}
+  .const-btn:hover{border-color:#334155;}
+
+  .form-box{background:#111827;border-radius:12px;padding:18px 14px;border:1px solid #1e293b;margin-top:12px;}
+  .form-title{font-size:11px;font-weight:700;letter-spacing:2px;color:#3b82f6;margin-bottom:14px;}
+  .field{margin-bottom:10px;}
+  .field label{font-size:11px;font-weight:600;color:#94a3b8;display:block;margin-bottom:4px;}
+  .field input{width:100%;padding:10px 12px;border-radius:8px;border:1px solid #334155;background:#0f172a;color:#e2e8f0;font-size:14px;outline:none;font-family:inherit;transition:border-color 0.2s;}
+  .field input:focus{border-color:#3b82f6;}
+  .field input::placeholder{color:#475569;}
+
+  .filter-row{overflow-x:auto;white-space:nowrap;padding:12px 0;display:flex;gap:6px;flex-wrap:wrap;}
+  .filter-btn{padding:5px 12px;border-radius:16px;border:1px solid #1e293b;background:transparent;color:#64748b;font-size:11px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap;transition:all 0.2s;}
+  .filter-btn.active{background:#1e3a5f;border-color:#3b82f6;color:#60a5fa;}
+
+  .copy-all-btn{width:100%;padding:12px;border-radius:10px;border:1px solid #1e293b;background:#1e293b;color:#94a3b8;font-size:13px;font-weight:600;cursor:pointer;margin-bottom:12px;font-family:inherit;transition:all 0.3s;}
+  .copy-all-btn.copied{background:#064e3b;color:#34d399;border-color:#064e3b;}
+
+  .cat-section{margin-bottom:20px;}
+  .cat-header{display:flex;align-items:center;gap:8px;margin-bottom:10px;}
+  .cat-badge{width:26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;}
+  .cat-title{font-size:14px;font-weight:600;color:#cbd5e1;}
+
+  .prompt-card{background:#111827;border-radius:10px;border:1px solid #1e293b;margin-bottom:8px;transition:border-color 0.2s;}
+  .prompt-card:hover{border-color:#334155;}
+  .prompt-header{display:flex;justify-content:space-between;align-items:center;padding:10px 12px 0;}
+  .prompt-meta{display:flex;align-items:center;gap:8px;min-width:0;}
+  .prompt-id{color:#fff;font-size:11px;font-weight:700;padding:2px 7px;border-radius:5px;flex-shrink:0;}
+  .prompt-name{font-size:13px;font-weight:600;color:#e2e8f0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .copy-btn{background:#1e293b;border:none;border-radius:6px;padding:5px 10px;color:#94a3b8;cursor:pointer;font-size:11px;font-weight:600;flex-shrink:0;font-family:inherit;transition:all 0.2s;}
+  .copy-btn.copied{background:#064e3b;color:#34d399;}
+  .prompt-text{padding:8px 12px 12px;font-size:12px;line-height:1.65;color:#94a3b8;word-break:break-word;}
+
+  .footer{text-align:center;padding:20px 0 32px;border-top:1px solid #1e293b;margin-top:8px;font-size:11px;color:#475569;line-height:1.7;}
+  .footer .name{color:#94a3b8;font-weight:600;}
+  .footer .gh{color:#3b82f6;margin-top:8px;display:block;}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="rainbow"></div>
+  <div class="sub">PRE-LOGIN INTELLIGENCE</div>
+  <h1>Credit Due Diligence</h1>
+  <h2>Prompt Generator</h2>
+  <p id="promptCount">31 prompts | One visiting card | Zero documents</p>
+  <div class="llm-note">Works across <span>ChatGPT</span> | <span>Claude</span> | <span>Gemini</span> | <span>Perplexity</span> | <span>Copilot</span> | Any LLM</div>
+</div>
+
+<div class="container">
+  
+  <!-- Constitution Selector -->
+  <div class="const-row" id="constRow"></div>
+
+  <!-- Input Form -->
+  <div class="form-box">
+    <div class="form-title" id="formTitle">VISITING CARD — COMPANY</div>
+    <div class="field"><label id="lbl0">Company Name</label><input id="inp0" placeholder="e.g. Lakshmi Textiles Pvt Ltd"></div>
+    <div class="field"><label>City</label><input id="inp1" placeholder="e.g. Tirupur"></div>
+    <div class="field"><label>GSTIN</label><input id="inp2" placeholder="e.g. 33AABCL1234K1Z5"></div>
+    <div class="field"><label id="lbl3">Director Name</label><input id="inp3" placeholder="e.g. Rajesh Kumar"></div>
+    <div class="field"><label id="lbl4">Director DIN</label><input id="inp4" placeholder="e.g. 01234567"></div>
+  </div>
+
+  <!-- Category Filter -->
+  <div class="filter-row" id="filterRow"></div>
+
+  <!-- Copy All -->
+  <button class="copy-all-btn" id="copyAllBtn" onclick="copyAll()">Copy All 31 Prompts</button>
+
+  <!-- Prompts -->
+  <div id="promptsContainer"></div>
+
+  <!-- Footer -->
+  <div class="footer">
+    Built by <span class="name">Murali Krishnan I.G.</span><br>
+    17+ years in MSME Credit Underwriting
+    <span class="gh">github.com/muralikrishnanig</span>
+  </div>
+</div>
+
+<script>
+const CONFIGS = {
+  company:{label:"Company",entityLabel:"Company Name",entityPh:"e.g. Lakshmi Textiles Pvt Ltd",personLabel:"Director Name",personPh:"e.g. Rajesh Kumar",idLabel:"Director DIN",idPh:"e.g. 01234567",role:"Director",roles:"Directors",idType:"DIN",eType:"company"},
+  proprietorship:{label:"Proprietorship",entityLabel:"Business / Trade Name",entityPh:"e.g. Lakshmi Textiles",personLabel:"Proprietor Name",personPh:"e.g. Rajesh Kumar",idLabel:"Proprietor PAN",idPh:"e.g. ABCPK1234L",role:"Proprietor",roles:"Proprietors",idType:"PAN",eType:"proprietorship firm"},
+  partnership:{label:"Partnership",entityLabel:"Firm Name",entityPh:"e.g. Lakshmi Textiles & Co.",personLabel:"Managing Partner Name",personPh:"e.g. Rajesh Kumar",idLabel:"Partner PAN",idPh:"e.g. ABCPK1234L",role:"Partner",roles:"Partners",idType:"PAN",eType:"partnership firm"},
+  trust:{label:"Trust",entityLabel:"Trust Name",entityPh:"e.g. Lakshmi Charitable Trust",personLabel:"Managing Trustee Name",personPh:"e.g. Rajesh Kumar",idLabel:"Trustee PAN",idPh:"e.g. ABCPK1234L",role:"Trustee",roles:"Trustees",idType:"PAN",eType:"trust"}
+};
+
+let currentType = "company";
+let currentFilter = null;
+let copiedTimeout = null;
+
+function g(id){return document.getElementById(id);}
+function v(i){return g("inp"+i).value;}
+function d(){
+  const c=CONFIGS[currentType];
+  return{co:v(0)||`[${c.entityLabel}]`,ci:v(1)||"[City]",gs:v(2)||"[GSTIN]",pr:v(3)||`[${c.role} Name]`,di:v(4)||`[${c.idType}]`};
+}
+
+function getPrompts(type){
+  const c=CONFIGS[type];const ic=type==="company";const ip=type==="proprietorship";const ipa=type==="partnership";const it=type==="trust";
+  return[
+    {id:"entity",label:"A",title:"Entity & Business Verification",color:"#3b82f6",prompts:[
+      {id:1,t:"Google Presence & Rating",f:d=>`Search for ${d.co} + ${d.ci} on Google Maps, Google Business, and Justdial. What is the Google rating and total number of reviews? Summarise top 3 positive and top 3 negative reviews. Flag patterns — quality complaints, delivery delays, billing disputes, or fake review indicators.`},
+      {id:2,t:"Website & Digital Footprint",f:d=>`Find the official website for ${d.co}. Check domain age using WHOIS. Summarise what the ${c.eType} claims — products, clients, certifications, export markets. Flag if the website is recently created, parked, under construction, or has no verifiable client references.`},
+      ic?{id:3,t:"MCA Entity Verification",f:d=>`Search MCA records for ${d.co}. Pull CIN/LLPIN, date of incorporation, registered office address, authorized and paid-up capital, company status (active/struck off/dormant), date of last AGM filing, and date of last annual return. Flag if annual returns are overdue by more than 2 years or if the company was ever struck off and restored.`}:
+      ip?{id:3,t:"Udyam / MSME Registration",f:d=>`Search for Udyam Registration of ${d.co} owned by ${d.pr}. Verify — Udyam number, date of registration, enterprise category (Micro/Small/Medium), NIC code, investment in plant & machinery, and turnover declared. Cross-check with GST turnover. Flag if Udyam registration is absent for an MSME borrower.`}:
+      ipa?{id:3,t:"Firm Registration Verification",f:d=>`Search for registration of partnership firm ${d.co} with the Registrar of Firms. Verify — registration number, date of registration, names of partners, profit-sharing ratio as per partnership deed. Check if the deed is registered or unregistered. Flag if unregistered.`}:
+      {id:3,t:"Trust Registration Verification",f:d=>`Search for registration of ${d.co} under the Indian Trusts Act / Societies Registration Act / Section 8 Company provisions. Verify — registration number, date, objects of the trust, names of ${c.roles}, and whether public or private. Check Charity Commissioner records. Flag if lapsed or objects don't align with borrowing purpose.`},
+      {id:4,t:"GST Registration Validation",f:d=>`Verify GSTIN ${d.gs} on the GST portal. Confirm — trade name, legal name, registration date, status (active/suspended/cancelled), principal place of business, HSN codes declared, and whether composition scheme is opted. Flag if GSTIN status is anything other than Active. Cross-check legal name with the ${c.eType} name.`}
+    ]},
+    {id:"promoter",label:"B",title:`${c.role} Due Diligence`,color:"#8b5cf6",prompts:[
+      ic?{id:5,t:"Director Network Mapping",f:d=>`Search MCA for ${c.idType} ${d.di} of ${d.pr}. List all current and past directorships. For each company — CIN, status (active/struck off/under liquidation), industry, paid-up capital. Flag directorships in struck-off, IBC, or shell companies.`}:
+      {id:5,t:`${c.role} Business Network`,f:d=>`Search using ${c.idType} ${d.di} of ${d.pr} across MCA, GST registrations, and Udyam records. Identify all other businesses where ${d.pr} is a ${c.role.toLowerCase()}, partner, director, or proprietor. For each entity — name, status, industry, GST status. Flag defunct or legally troubled entities.`},
+      {id:6,t:`${c.role} Negative News`,f:d=>`Search for negative news, ED/CBI investigations, SEBI orders, RBI debarments, income tax raids, or adverse media about ${d.pr} (${c.role} of ${d.co}). Include political exposure or association with entities under investigation. Provide source links.`},
+      {id:7,t:"PEP & Political Exposure",f:d=>`Check if ${d.pr} or immediate family members hold or have held any political position. Search MyNeta.info election affidavits, political donation disclosures, and news archives.`},
+      {id:8,t:"Litigation History",f:d=>`Search eCourts, Indian Kanoon for civil or criminal cases involving ${d.pr}. Categorise — NI Act 138, IPC 420, PMLA, property disputes, labour disputes. Summarise status — pending, disposed, convicted, acquitted.`},
+      {id:9,t:"Wilful Defaulter Check",f:d=>`Search RBI wilful defaulter lists, CIBIL defaulter directory for ${d.pr} and ${d.co}. Also check if any group entity or related ${c.role.toLowerCase()} appears on any such list. Confirm clean or flag.`}
+    ]},
+    {id:"legal",label:"C",title:"Legal & Regulatory",color:"#ef4444",prompts:[
+      ic?{id:10,t:"NCLT / IBC Search",f:d=>`Search NCLT database for proceedings involving ${d.co}, its group entities, or ${c.roles.toLowerCase()} including ${d.pr}. Check for IBC Section 7, 9, 10 petitions. Also check for winding up, oppression & mismanagement. Note status — admitted, dismissed, withdrawn, pending.`}:
+      {id:10,t:"Insolvency & Legal Proceedings",f:d=>`Search for insolvency proceedings, DRT cases, SARFAESI actions, or civil suits for recovery filed against ${d.co} or ${d.pr} (${c.role}). Check if any bank has initiated recovery proceedings. Note status — pending, decreed, settled.`},
+      {id:11,t:"MSME Samadhaan",f:d=>`Search MSME Samadhaan portal for delayed payment cases filed against ${d.co} under MSMED Act Section 15-23. Also check if ${d.co} has filed cases against its buyers.`},
+      {id:12,t:"Environmental Clearances",f:d=>`Search CPCB/SPCB orders, NGT proceedings for pollution violations against ${d.co} at ${d.ci}. Flag consent-to-operate expiry or non-renewal.`},
+      {id:13,t:"Labour & Factory Compliance",f:d=>`Search for labour court cases, EPFO/ESIC defaults, factory licence violations involving ${d.co}. Check for strikes, lockouts, or worker complaints.`},
+      {id:14,t:"FEMA Violations",f:d=>`Search RBI compounding orders for FEMA violations by ${d.co} or ${d.pr}. Check for unauthorized foreign investment, ECB violations, or hawala proceedings.`}
+    ]},
+    {id:"market",label:"D",title:"Market & Trade Reputation",color:"#10b981",prompts:[
+      {id:15,t:"Consumer Complaints",f:d=>`Search consumer portals, Consumer Court, NCDRC databases for complaints against ${d.co}. Summarise — product defects, non-delivery, refund disputes. Note volume and recency.`},
+      {id:16,t:"Supplier & Buyer Feedback",f:d=>`Search IndiaMART, TradeIndia, ExportGenius for ${d.co}. Check — listed products, verified badge, buyer reviews, trade disputes. Cross-check with website claims.`},
+      {id:17,t:"Industry Association",f:d=>`Check if ${d.co} or ${d.pr} is a member of CII, FICCI, local Chamber of Commerce, or sector-specific bodies. Membership signals legitimacy. Absence is a soft flag.`},
+      {id:18,t:"Employer Reputation",f:d=>`Search Glassdoor, AmbitionBox for ${d.co}. Summarise employee sentiment — salary delays, mass layoffs, or positive signals. Chronic salary delay is a cash flow early warning.`}
+    ]},
+    {id:"financial",label:"E",title:"Financial Intelligence",color:"#f59e0b",prompts:[
+      {id:19,t:"GST Turnover Trend",f:d=>`Based on GSTIN ${d.gs}, estimate monthly and annual turnover trend for 24 months. Flag — seasonality, drops exceeding 30%, nil return months, filing gaps.`},
+      {id:20,t:"Import Export Profile",f:d=>`Search Zauba Corp for ${d.co}. Summarise — top products by HS code, trading countries, shipment frequency. Flag if no trade records exist despite export claims.`},
+      ic?{id:21,t:"ROC Financial Summary",f:d=>`Pull latest MCA financials for ${d.co} — revenue, PAT, net worth, borrowings, reserves. Flag — declining revenue, negative net worth, borrowings exceeding 4x net worth.`}:
+      {id:21,t:"ITR / Financial Profile",f:d=>`Search for financial indicators of ${d.co} (${c.eType}) and ${d.pr} (${c.role}). Check — ITR filing regularity, tax evasion news, and whether declared income is consistent with GST turnover and lifestyle indicators.`},
+      {id:22,t:"Credit Rating Check",f:d=>`Search CRISIL, ICRA, CARE, India Ratings, Acuite for any rating on ${d.co}. Note — rating, outlook, facility type, recent downgrades. A withdrawn rating is often worse than a downgrade.`}
+    ]},
+    {id:"property",label:"F",title:"Property & Collateral",color:"#06b6d4",prompts:[
+      {id:23,t:"Property & Encumbrance",f:d=>`Search property registration records for transactions involving ${d.co} or ${d.pr} at ${d.ci}. Flag — recent sales, multiple mortgages on same property, property litigation.`},
+      {id:24,t:"RERA Check",f:d=>`If real estate — search RERA portal for project registrations under ${d.co} or ${d.pr}. Check — projects registered, completion status, buyer complaints, penalty history.`}
+    ]},
+    {id:"group",label:"G",title:"Group & Related Entities",color:"#ec4899",prompts:[
+      {id:25,t:`${c.role} Group Mapping`,f:d=>`Using ${c.idType} ${d.di} for ${d.pr}, build the complete group structure. List all entities where ${d.pr} is a ${c.role.toLowerCase()}, partner, or director. For each — name, constitution, status, industry, and any IBC/NPA/legal history. Map the network with ${d.pr} at centre.`},
+      ic?{id:26,t:"Shell Company Indicators",f:d=>`Check if multiple companies in ${d.pr}'s director network (${c.idType}: ${d.di}) share the same registered address. Cross-reference MCA shell company list. Flag — zero revenue, no employees, no GST, multiple companies at residential address.`}:
+      {id:26,t:"Benami / Proxy Entity Check",f:d=>`Check if ${d.pr} (${c.idType}: ${d.di}) has interests in entities registered under family members or associates. Search GST, Udyam, and MCA records for entities at the same address or with overlapping suppliers/customers. Flag potential benami arrangements or fund diversion structures.`}
+    ]},
+    {id:"social",label:"H",title:"Social Media & Profiling",color:"#6366f1",prompts:[
+      {id:27,t:"LinkedIn Analysis",f:d=>`Search LinkedIn for ${d.pr} and ${d.co}. Summarise — career history, employee count, claimed achievements. Flag inconsistencies with GST/MCA data.`},
+      {id:28,t:"Lifestyle Congruence",f:d=>`Search public social media for ${d.pr} (${c.role} of ${d.co}). Note — lavish lifestyle inconsistent with declared income, luxury assets, frequent foreign travel, political affiliations. Character and lifestyle congruence check.`}
+    ]},
+    {id:"sector",label:"I",title:"Sector & Macro Context",color:"#84cc16",prompts:[
+      {id:29,t:"Industry Risk Snapshot",f:d=>`Provide industry risk assessment for the sector of ${d.co} in ${d.ci}. Cover — demand-supply, raw material trends, regulatory headwinds, margin pressures, sector NPAs. Is this sector on any bank's caution list?`},
+      {id:30,t:"Geographic Cluster Risk",f:d=>`Assess geographic cluster risk for ${d.ci} — power shortages, labour migration, water scarcity, environmental closures, political instability.`}
+    ]},
+    {id:"memo",label:"★",title:"Pre-Login Memo",color:"#dc2626",prompts:[
+      {id:31,t:"Consolidated DD Memo",f:d=>`Based on all due diligence findings for ${d.co} (${c.eType}, GSTIN: ${d.gs}), ${c.role.toLowerCase()}: ${d.pr} (${c.idType}: ${d.di}), located in ${d.ci} — generate a one-page Pre-Login Due Diligence Memo. Structure: Entity Summary (${c.eType}), ${c.role} Assessment, Legal & Regulatory Flags, Market Reputation, Financial Indicators, Collateral Notes, Sector Context. Final call — Proceed / Proceed with Caution / Decline at Pre-Login Stage. Top 3 risks. Top 3 comforts.`}
+    ]}
+  ];
+}
+
+function copyText(txt,btnEl,label){
+  navigator.clipboard.writeText(txt).catch(()=>{
+    const ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand("copy");document.body.removeChild(ta);
+  });
+  if(btnEl){btnEl.textContent=label||"Copied!";btnEl.classList.add("copied");setTimeout(()=>{btnEl.textContent="Copy";btnEl.classList.remove("copied");},1500);}
+}
+
+function copyAll(){
+  const cats=getPrompts(currentType);const dd=d();
+  const all=cats.flatMap(c=>c.prompts.map(p=>`[${p.id}] ${p.t}\n${p.f(dd)}`)).join("\n\n---\n\n");
+  const btn=g("copyAllBtn");
+  copyText(all,null);
+  btn.textContent="All Prompts Copied!";btn.classList.add("copied");
+  setTimeout(()=>{btn.textContent=`Copy All ${getTotalPrompts()} Prompts`;btn.classList.remove("copied");},2000);
+}
+
+function getTotalPrompts(){return getPrompts(currentType).reduce((s,c)=>s+c.prompts.length,0);}
+
+function setConstitution(type){
+  currentType=type;currentFilter=null;
+  const c=CONFIGS[type];
+  g("formTitle").textContent=`VISITING CARD — ${c.label.toUpperCase()}`;
+  g("lbl0").textContent=c.entityLabel;g("inp0").placeholder=c.entityPh;
+  g("lbl3").textContent=c.personLabel;g("inp3").placeholder=c.personPh;
+  g("lbl4").textContent=c.idLabel;g("inp4").placeholder=c.idPh;
+  render();
+}
+
+function setFilter(id){
+  currentFilter=currentFilter===id?null:id;render();
+}
+
+function render(){
+  const cats=getPrompts(currentType);const dd=d();const total=getTotalPrompts();
+  g("promptCount").textContent=`${total} prompts | One visiting card | Zero documents`;
+  g("copyAllBtn").textContent=`Copy All ${total} Prompts`;
+
+  // Constitution buttons
+  let ch="";
+  Object.entries(CONFIGS).forEach(([k,v])=>{
+    ch+=`<button class="const-btn${currentType===k?" active":""}" onclick="setConstitution('${k}')">${v.label}</button>`;
+  });
+  g("constRow").innerHTML=ch;
+
+  // Filter buttons
+  let fh=`<button class="filter-btn${!currentFilter?" active":""}" onclick="setFilter(null)">All ${total}</button>`;
+  cats.forEach(c=>{
+    fh+=`<button class="filter-btn${currentFilter===c.id?" active":""}" onclick="setFilter('${c.id}')" style="${currentFilter===c.id?`border-color:${c.color};background:${c.color}22;color:${c.color}`:""}">${c.label}</button>`;
+  });
+  g("filterRow").innerHTML=fh;
+
+  // Prompt cards
+  const filtered=currentFilter?cats.filter(c=>c.id===currentFilter):cats;
+  let ph="";
+  filtered.forEach(cat=>{
+    ph+=`<div class="cat-section"><div class="cat-header"><div class="cat-badge" style="background:${cat.color}22;color:${cat.color}">${cat.label}</div><div class="cat-title">${cat.title}</div></div>`;
+    cat.prompts.forEach(p=>{
+      const txt=p.f(dd).replace(/</g,"&lt;").replace(/>/g,"&gt;");
+      const rawTxt=p.f(dd);
+      ph+=`<div class="prompt-card"><div class="prompt-header"><div class="prompt-meta"><span class="prompt-id" style="background:${cat.color}">${p.id}</span><span class="prompt-name">${p.t}</span></div><button class="copy-btn" onclick="copyText(\`${rawTxt.replace(/`/g,"\\`").replace(/\\/g,"\\\\")}\`,this)">Copy</button></div><div class="prompt-text">${txt}</div></div>`;
+    });
+    ph+=`</div>`;
+  });
+  g("promptsContainer").innerHTML=ph;
+}
+
+// Re-render on input change
+document.querySelectorAll("input").forEach(inp=>{inp.addEventListener("input",render);});
+
+// Initial render
+render();
+</script>
+</body>
+</html>
