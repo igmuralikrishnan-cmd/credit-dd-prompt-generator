@@ -4,7 +4,7 @@
 
 No documents. No login. No cost. Just copy, paste, and investigate.
 
-🔗 **[Live Demo →](https://yourusername.github.io/credit-dd-prompt-generator/)**
+🔗 **[Live Demo →]([https://yourusername.github.io/credit-dd-prompt-g/enerator])**
 
 ---
 
